@@ -1,0 +1,18 @@
+{
+    "$schema": "https://raw.githubusercontent.com/duxlabs-dev/dux-shell/main/quickshell/PLUGINS/plugin-schema.json",
+    "id": "strataMonitor",
+    "name": "Strata Monitor",
+    "description": "Monitor a Strata AI server from the Dux Shell bar: model, context window, request activity, decode speed, GPU and RAM usage.",
+    "version": "0.1.0",
+    "author": "avesst",
+    "type": "composite",
+    "capabilities": ["daemon", "dankbar-widget"],
+    "components": {
+        "daemon": "./StrataService.qml",
+        "widget": "./StrataBar.qml"
+    },
+    "settings": "./StrataSettings.qml",
+    "icon": "memory",
+    "requires_dms": ">=1.5.0",
+    "permissions": ["settings_read", "settings_write"]
+}

@@ -1,0 +1,21 @@
+{
+    "id": "strataMonitor",
+    "name": "Strata Monitor",
+    "capabilities": [
+        "daemon",
+        "dankbar-widget"
+    ],
+    "category": "monitoring",
+    "repo": "https://github.com/avesst/dux-plugins",
+    "path": "strata",
+    "author": "avesst",
+    "description": "Monitor a Strata AI server from the Dux Shell bar: model, request activity, decode speed, GPU and RAM usage.",
+    "dependencies": [],
+    "compositors": [
+        "niri",
+        "hyprland"
+    ],
+    "distro": [
+        "any"
+    ]
+}

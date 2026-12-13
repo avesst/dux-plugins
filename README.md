@@ -9,6 +9,7 @@ to the DMS plugin store through the registry entries in `plugins/` (root level, 
 | Plugin | Path | Description |
 |---|---|---|
 | openHAB Hub | `openhab/` | Control an openHAB instance from the DankBar. Auto-populated from the openHAB semantic model. |
+| Strata Monitor | `strata/` | Monitor a Strata AI server: model, request activity, decode speed, GPU and RAM usage. |
 
 ## openHAB Hub
 
@@ -97,6 +98,69 @@ the plugin settings).
 | `keyringAttrs` | `service openhab` | `secret-tool lookup` attributes |
 | `tokenFile` | `~/.config/openhab/token` | Fallback token file |
 | `showUnmodeled` | `false` | Show semantic Points that belong to no Equipment under *Standalone* |
+
+## Strata Monitor
+
+A composite plugin (daemon + bar widget) that watches a [Strata](https://github.com/Niko1221/Strata)
+AI server, typically on another machine on the LAN.
+
+- **Daemon** polls `GET /v1/status` (the server's rich status: model, context
+  window, activity counters, last request's engine timings, VRAM, GPU/RAM
+  telemetry). If the server has an API key and the plugin has none (or the key
+  is wrong, HTTP 401), it falls back to the unauthenticated `GET /health` and
+  flags the status as *needs key*. Poll interval is shorter while the popout is
+  open.
+- **Bar pill** shows a memory icon plus a compact label: the in-flight request
+  count while the server is busy, otherwise the last request's decode speed in
+  tokens/s. The pill hides when the server is unreachable (marker file
+  `~/.cache/strata-monitor-online`, same mechanism as openHAB Hub).
+- **Popout** shows four cards: *Server* (model, loaded state, engine, uptime,
+  context window), *Activity* (requests served, in flight, last request time,
+  decode/prompt speed of the last request), *GPU* (name, VRAM bar, utilization,
+  temperature, power) and *Memory* (RAM usage bar). A banner appears when the
+  server needs an API key.
+- **Credentials are never stored in DMS settings.** The API key is read at
+  runtime from the system keyring (`secret-tool`) or a key file, held in memory
+  only, and retried with backoff when the lookup fails. The source can be set
+  to *None* for servers without an API key.
+
+### Local development install
+
+```bash
+ln -sfn ~/src/dux-plugins/strata ~/.config/DankMaterialShell/plugins/strataMonitor
+```
+
+Then in DMS: Settings → Plugins → *Scan for Plugins* → enable **Strata Monitor**
+→ add it to the bar layout.
+
+### API key storage
+
+Keyring (recommended), with the server's `api_key` value:
+
+```sh
+secret-tool store --label='Strata API' service strata account api
+```
+
+Or a file with strict permissions:
+
+```sh
+mkdir -p ~/.config/strata && umask 077
+printf 'YOUR_KEY' > ~/.config/strata/api-key
+```
+
+### Settings
+
+| Key | Default | Meaning |
+|---|---|---|
+| `baseUrl` | `http://127.0.0.1:8080` | Strata server base URL |
+| `pollSeconds` | `5` | Refresh interval while the popout is open |
+| `closedPollSeconds` | `15` | Refresh interval while the popout is closed |
+| `apiKeySource` | `none` | `none`, `keyring` or `file` |
+| `keyringAttrs` | `service strata` | `secret-tool lookup` attributes |
+| `tokenFile` | `~/.config/strata/api-key` | Fallback key file |
+
+Note: DMS 2.0 renamed the shell to *Dux Shell*; the plugin API itself
+(`PluginComponent`, `dankbar-widget` capability) is unchanged.
 
 ## Registry
 
