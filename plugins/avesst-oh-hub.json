@@ -6,10 +6,10 @@
         "dankbar-widget"
     ],
     "category": "utilities",
-    "repo": "https://github.com/avesst/dms-plugins",
+    "repo": "https://github.com/avesst/dux-plugins",
     "path": "openhab",
     "author": "avesst",
-    "description": "Control an openHAB smart home from the DankBar. Auto-populated from the openHAB semantic model: locations, equipment and points as toggles and sliders.",
+    "description": "Control an openHAB smart home from the Dux Shell bar. Auto-populated from the openHAB semantic model: locations, equipment and points as toggles and sliders.",
     "dependencies": [],
     "compositors": [
         "niri",
@@ -18,5 +18,5 @@
     "distro": [
         "any"
     ],
-    "screenshot": "https://raw.githubusercontent.com/avesst/dms-plugins/main/screenshots/oh-hub.png"
+    "screenshot": "https://raw.githubusercontent.com/avesst/dux-plugins/main/screenshots/oh-hub.png"
 }

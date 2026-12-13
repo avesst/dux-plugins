@@ -1,6 +1,6 @@
-# dms-plugins
+# dux-plugins
 
-Personal plugin repository for [Dank Material Shell](https://github.com/AvengeMedia/DankMaterialShell),
+Personal plugin repository for [Dux Shell](https://github.com/duxlabs-dev/dux-shell),
 structured as a monorepo: each plugin lives in its own subdirectory and is exposed
 to the DMS plugin store through the registry entries in `plugins/` (root level, same layout as the official dms-plugin-registry).
 
@@ -8,7 +8,7 @@ to the DMS plugin store through the registry entries in `plugins/` (root level, 
 
 | Plugin | Path | Description |
 |---|---|---|
-| openHAB Hub | `openhab/` | Control an openHAB instance from the DankBar. Auto-populated from the openHAB semantic model. |
+| openHAB Hub | `openhab/` | Control an openHAB instance from the Dux Shell bar. Auto-populated from the openHAB semantic model. |
 | Strata Monitor | `strata/` | Monitor a Strata AI server: model, request activity, decode speed, GPU and RAM usage. |
 
 ## openHAB Hub
@@ -55,11 +55,11 @@ location is listed under *Unassigned*.
 ### Local development install
 
 ```bash
-ln -sfn ~/src/dms-plugins/openhab ~/.config/DankMaterialShell/plugins/openhabHub
+ln -sfn ~/src/dux-plugins/openhab ~/.config/dms/plugins/openhabHub
 ```
 
 Then in DMS: Settings → Plugins → *Scan for Plugins* → enable **openHAB Hub** →
-add it to the DankBar layout (Settings → Appearance → DankBar Layout).
+add it to the bar layout (Settings → Appearance → Bar Layout).
 
 If the plugin was installed from the plugin store instead, `openhabHub` is a
 symlink into a git clone under `plugins/.repos/`, which only changes when DMS
@@ -127,7 +127,7 @@ AI server, typically on another machine on the LAN.
 ### Local development install
 
 ```bash
-ln -sfn ~/src/dux-plugins/strata ~/.config/DankMaterialShell/plugins/strataMonitor
+ln -sfn ~/src/dux-plugins/strata ~/.config/dms/plugins/strataMonitor
 ```
 
 Then in DMS: Settings → Plugins → *Scan for Plugins* → enable **Strata Monitor**
@@ -158,9 +158,6 @@ printf 'YOUR_KEY' > ~/.config/strata/api-key
 | `apiKeySource` | `none` | `none`, `keyring` or `file` |
 | `keyringAttrs` | `service strata` | `secret-tool lookup` attributes |
 | `tokenFile` | `~/.config/strata/api-key` | Fallback key file |
-
-Note: DMS 2.0 renamed the shell to *Dux Shell*; the plugin API itself
-(`PluginComponent`, `dankbar-widget` capability) is unchanged.
 
 ## Registry
 
